@@ -1,0 +1,1 @@
+{"name":"ДорСигнал — повреждения дорог","short_name":"ДорСигнал","description":"Общая карта повреждений дорог Москвы","start_url":"./","scope":"./","display":"standalone","background_color":"#0d131a","theme_color":"#111820","lang":"ru","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
