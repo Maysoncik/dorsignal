@@ -44,7 +44,7 @@ function markerIcon(s){let c=s==='fixed'?'#57c69a':s==='review'?'#e6ad4d':'#f05b
     zoomControl:true
   }).setView([55.7558,37.6173],11);
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}',{
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
     maxZoom:19,
     attribution:'© OpenStreetMap'
   }).addTo(map);
