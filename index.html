@@ -1,35 +1,362 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111820"><meta name="description" content="ДорСигнал — общая карта повреждений дорог Москвы">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-<link rel="stylesheet" href="styles.css"><title>ДорСигнал — Москва</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111820">
+  <meta name="description" content="ДорСигнал — общая карта повреждений дорог Москвы">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+
+  <link rel="stylesheet" href="styles.css">
+
+  <title>ДорСигнал — Москва</title>
 </head>
+
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-icon">!</span><span><b>ДорСигнал</b><small>Повреждения дорог · Москва</small></span></a><div class="top-actions"><span id="connection" class="connection">● демо-режим</span><button id="authOpen" class="btn btn-outline">Войти</button></div></header>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <span class="brand-icon">!</span>
+    <span>
+      <b>ДорСигнал</b>
+      <small>Повреждения дорог · Москва</small>
+    </span>
+  </a>
+
+  <div class="top-actions">
+    <span id="connection" class="connection">● демо-режим</span>
+    <button id="authOpen" class="btn btn-outline">Войти</button>
+  </div>
+</header>
+
 <main class="container">
-<section class="intro"><div><p class="eyebrow">ОБЩАЯ КАРТА ВОДИТЕЛЕЙ</p><h1>Замечай опасность.<br><em>Предупреждай других.</em></h1><p class="intro-copy">Отмечайте ямы и повреждения дорожного покрытия. Проверяйте сообщения других водителей и помогайте делать дороги безопаснее.</p></div><div class="stats"><div><b id="countAll">—</b><span>отметок</span></div><div><b id="countOpen">—</b><span>активных</span></div><div><b id="countVerified">—</b><span>подтверждено</span></div></div></section>
-<section class="workspace"><div class="map-panel"><div class="panel-head"><div><h2>Карта повреждений</h2><p>Нажмите на отметку, чтобы посмотреть подробности</p></div><button id="locate" class="icon-btn" title="Моё местоположение">◎</button></div><div id="map" aria-label="Карта повреждений Москвы"></div><div class="map-legend"><span><i class="dot danger"></i> Опасное</span><span><i class="dot review"></i> На проверке</span><span><i class="dot fixed"></i> Устранено</span></div></div>
-<aside class="side-panel"><div class="panel-head"><div><h2>Последние сообщения</h2><p>Обновляются из общей базы</p></div><button id="refresh" class="icon-btn" title="Обновить">↻</button></div><div id="issueList" class="issue-list"><div class="empty">Загружаем отметки…</div></div><button id="addOpen" class="btn btn-primary btn-wide">＋ Сообщить о повреждении</button><p class="hint">Просматривать карту можно без аккаунта. Для добавления и подтверждения нужна регистрация.</p></aside></section>
-<section class="how"><div><span class="step">01</span><b>Найди повреждение</b><p>Посмотри карту или отметь своё местоположение.</p></div><div><span class="step">02</span><b>Добавь сообщение</b><p>Укажи тип, опасность и короткое описание.</p></div><div><span class="step">03</span><b>Подтверди отметку</b><p>Помоги другим водителям видеть актуальную информацию.</p></div></section>
-<footer>ДорСигнал · Учебный проект. Данные пользователей должны проверяться. Не используй карту как замену дорожным знакам и навигации.</footer>
+
+  <section class="intro">
+    <div>
+      <p class="eyebrow">ОБЩАЯ КАРТА ВОДИТЕЛЕЙ</p>
+
+      <h1>
+        Замечай опасность.<br>
+        <em>Предупреждай других.</em>
+      </h1>
+
+      <p class="intro-copy">
+        Отмечайте ямы и повреждения дорожного покрытия.
+        Проверяйте сообщения других водителей и помогайте
+        делать дороги безопаснее.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div>
+        <b id="countAll">—</b>
+        <span>отметок</span>
+      </div>
+
+      <div>
+        <b id="countOpen">—</b>
+        <span>активных</span>
+      </div>
+
+      <div>
+        <b id="countVerified">—</b>
+        <span>подтверждено</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="workspace">
+
+    <div class="map-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Карта повреждений</h2>
+          <p>Нажмите на отметку, чтобы посмотреть подробности</p>
+        </div>
+
+        <button
+          id="locate"
+          class="icon-btn"
+          title="Моё местоположение"
+        >◎</button>
+      </div>
+
+      <div id="map" aria-label="Карта повреждений Москвы"></div>
+
+      <div class="map-legend">
+        <span><i class="dot danger"></i> Опасное</span>
+        <span><i class="dot review"></i> На проверке</span>
+        <span><i class="dot fixed"></i> Устранено</span>
+      </div>
+    </div>
+
+    <aside class="side-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Последние сообщения</h2>
+          <p>Обновляются из общей базы</p>
+        </div>
+
+        <button
+          id="refresh"
+          class="icon-btn"
+          title="Обновить"
+        >↻</button>
+      </div>
+
+      <div id="issueList" class="issue-list">
+        <div class="empty">Загружаем отметки…</div>
+      </div>
+
+      <button id="addOpen" class="btn btn-primary btn-wide">
+        ＋ Сообщить о повреждении
+      </button>
+
+      <p class="hint">
+        Просматривать карту можно без аккаунта.
+        Для добавления и подтверждения нужна регистрация.
+      </p>
+    </aside>
+
+  </section>
+
+  <section class="how">
+
+    <div>
+      <span class="step">01</span>
+      <b>Найди повреждение</b>
+      <p>Посмотри карту или отметь своё местоположение.</p>
+    </div>
+
+    <div>
+      <span class="step">02</span>
+      <b>Добавь сообщение</b>
+      <p>Укажи тип, опасность и короткое описание.</p>
+    </div>
+
+    <div>
+      <span class="step">03</span>
+      <b>Подтверди отметку</b>
+      <p>Помоги другим водителям видеть актуальную информацию.</p>
+    </div>
+
+  </section>
+
+  <footer>
+    ДорСигнал · Учебный проект.
+    Данные пользователей должны проверяться.
+    Не используй карту как замену дорожным знакам и навигации.
+  </footer>
+
 </main>
-<div id="authModal" class="overlay"><section class="modal"><button class="x" data-close="authModal">×</button><p class="eyebrow">АККАУНТ ДОРСИГНАЛ</p><h2 id="authTitle">Войти</h2><form id="authForm"><label>Email<input id="email" type="email" autocomplete="email" required placeholder="name@example.com"></label><label>Пароль<input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="Не менее 6 символов"></label><button class="btn btn-primary btn-wide" id="authSubmit">Войти</button></form><p class="switch-auth"><span id="switchText">Нет аккаунта?</span> <button id="switchAuth" class="link-btn">Зарегистрироваться</button></p><p class="fine">Используй действующий адрес электронной почты. Не указывай в описаниях личные данные.</p></section></div>
-<div id="reportModal" class="overlay"><section class="modal"><button class="x" data-close="reportModal">×</button><p class="eyebrow">НОВАЯ ОТМЕТКА</p><h2>Сообщить о повреждении</h2><form id="reportForm"><label>Тип повреждения<select id="type"><option>Яма / выбоина</option><option>Трещина</option><option>Просадка асфальта</option><option>Повреждённый люк</option><option>Другое</option></select></label><label>Степень опасности<select id="severity"><option value="high">Высокая</option><option value="medium" selected>Средняя</option><option value="low">Низкая</option></select></label><label>Адрес или ориентир
-  <input id="address" required maxlength="180"
-  placeholder="Например, улица Тверская, 10">
-</label>
 
-<button type="button" id="searchAddress" class="btn btn-outline btn-wide">
-  Найти адрес на карте
-</button>
+<!-- ОКНО АВТОРИЗАЦИИ -->
 
-<p id="addressSearchStatus" class="hint"></p>
-<label>Описание<textarea id="description" required maxlength="500" rows="3" placeholder="Кратко опишите повреждение"></textarea></label><div class="coords"><span id="coordsText">Точка на карте не выбрана</span><button type="button" id="pickLocation" class="link-btn">Выбрать на карте</button><button type="button" id="useGPS" class="link-btn">Моя геопозиция</button></div><input id="lat" type="hidden"><input id="lng" type="hidden"><button class="btn btn-primary btn-wide" type="submit">Опубликовать отметку</button></form><p class="fine">Публикуя сообщение, ты подтверждаешь, что оно относится к дорожному повреждению и не содержит личной информации.</p></section></div>
-<div id="detailModal" class="overlay"><section class="modal"><button class="x" data-close="detailModal">×</button><p class="eyebrow">КАРТОЧКА ПОВРЕЖДЕНИЯ</p><h2 id="detailTitle">Повреждение</h2><div id="detailBody"></div><div class="detail-actions"><button id="confirmBtn" class="btn btn-primary">Подтвердить</button><button id="fixedBtn" class="btn btn-outline">Уже устранено</button></div></section></div>
+<div id="authModal" class="overlay">
+  <section class="modal">
+
+    <button class="x" data-close="authModal">×</button>
+
+    <p class="eyebrow">АККАУНТ ДОРСИГНАЛ</p>
+    <h2 id="authTitle">Войти</h2>
+
+    <form id="authForm">
+
+      <label>
+        Email
+        <input
+          id="email"
+          type="email"
+          autocomplete="email"
+          required
+          placeholder="name@example.com"
+        >
+      </label>
+
+      <label>
+        Пароль
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          minlength="6"
+          required
+          placeholder="Не менее 6 символов"
+        >
+      </label>
+
+      <button class="btn btn-primary btn-wide" id="authSubmit">
+        Войти
+      </button>
+
+    </form>
+
+    <p class="switch-auth">
+      <span id="switchText">Нет аккаунта?</span>
+      <button id="switchAuth" class="link-btn">
+        Зарегистрироваться
+      </button>
+    </p>
+
+    <p class="fine">
+      Используй действующий адрес электронной почты.
+      Не указывай в описаниях личные данные.
+    </p>
+
+  </section>
+</div>
+
+<!-- ОКНО ДОБАВЛЕНИЯ ПОВРЕЖДЕНИЯ -->
+
+<div id="reportModal" class="overlay">
+  <section class="modal">
+
+    <button class="x" data-close="reportModal">×</button>
+
+    <p class="eyebrow">НОВАЯ ОТМЕТКА</p>
+    <h2>Сообщить о повреждении</h2>
+
+    <form id="reportForm">
+
+      <label>
+        Тип повреждения
+        <select id="type">
+          <option>Яма / выбоина</option>
+          <option>Трещина</option>
+          <option>Просадка асфальта</option>
+          <option>Повреждённый люк</option>
+          <option>Другое</option>
+        </select>
+      </label>
+
+      <label>
+        Степень опасности
+        <select id="severity">
+          <option value="high">Высокая</option>
+          <option value="medium" selected>Средняя</option>
+          <option value="low">Низкая</option>
+        </select>
+      </label>
+
+      <label>
+        Адрес или ориентир
+        <input
+          id="address"
+          required
+          maxlength="180"
+          placeholder="Например, улица Тверская, 10"
+        >
+      </label>
+
+      <button
+        type="button"
+        id="searchAddress"
+        class="btn btn-outline btn-wide"
+      >
+        Найти адрес на карте
+      </button>
+
+      <p id="addressSearchStatus" class="hint"></p>
+
+      <label>
+        Описание
+        <textarea
+          id="description"
+          required
+          maxlength="500"
+          rows="3"
+          placeholder="Кратко опишите повреждение"
+        ></textarea>
+      </label>
+
+      <div class="coords">
+        <span id="coordsText">Точка на карте не выбрана</span>
+
+        <button
+          type="button"
+          id="pickLocation"
+          class="link-btn"
+        >
+          Выбрать на карте
+        </button>
+
+        <button
+          type="button"
+          id="useGPS"
+          class="link-btn"
+        >
+          Моя геопозиция
+        </button>
+      </div>
+
+      <input id="lat" type="hidden">
+      <input id="lng" type="hidden">
+
+      <button
+        class="btn btn-primary btn-wide"
+        type="submit"
+      >
+        Опубликовать отметку
+      </button>
+
+    </form>
+
+    <p class="fine">
+      Публикуя сообщение, ты подтверждаешь, что оно относится
+      к дорожному повреждению и не содержит личной информации.
+    </p>
+
+  </section>
+</div>
+
+<!-- ОКНО ПОДРОБНОСТЕЙ -->
+
+<div id="detailModal" class="overlay">
+  <section class="modal">
+
+    <button class="x" data-close="detailModal">×</button>
+
+    <p class="eyebrow">КАРТОЧКА ПОВРЕЖДЕНИЯ</p>
+    <h2 id="detailTitle">Повреждение</h2>
+
+    <div id="detailBody"></div>
+
+    <div class="detail-actions">
+      <button id="confirmBtn" class="btn btn-primary">
+        Подтвердить
+      </button>
+
+      <button id="fixedBtn" class="btn btn-outline">
+        Уже устранено
+      </button>
+    </div>
+
+  </section>
+</div>
+
 <div id="toast" class="toast" role="status"></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
-</body></html>
+
+<!-- БИБЛИОТЕКИ И СКРИПТЫ -->
+
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
