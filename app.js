@@ -732,4 +732,36 @@
 
     close('reportModal');
 
-    toast('Отметка опубликована
+    
+toast('Отметка опубликована');
+
+    $('reportForm').reset();
+    $('lat').value = '';
+    $('lng').value = '';
+    $('coordsText').textContent = 'Точка на карте не выбрана';
+
+    if (tempMarker) {
+      map.removeLayer(tempMarker);
+      tempMarker = null;
+    }
+
+    await load();
+  };
+
+  // ЗАПУСК ПРИЛОЖЕНИЯ
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(error => {
+      console.error('Ошибка Service Worker:', error);
+    });
+  }
+
+  if (!window.L) {
+    $('map').innerHTML =
+      '<div class="empty">Не удалось загрузить карту. Проверьте подключение к интернету.</div>';
+  } else {
+    initMap();
+    load();
+  }
+
+})();
